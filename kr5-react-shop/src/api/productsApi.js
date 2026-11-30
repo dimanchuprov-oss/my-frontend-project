@@ -1,4 +1,18 @@
-const PRODUCTS_URL = '/products.json';
+const BASE_URL = import.meta.env.BASE_URL;
+const PRODUCTS_URL = `${BASE_URL}products.json`;
+
+function resolveAssetPath(path) {
+  if (!path) return path;
+  return `${BASE_URL}${path.replace(/^\/+/, '')}`;
+}
+
+function normalizeProduct(product) {
+  return {
+    ...product,
+    image: resolveAssetPath(product.image),
+    imageSmall: resolveAssetPath(product.imageSmall),
+  };
+}
 
 export async function requestJson(url, options = {}) {
   const response = await fetch(url, options);
@@ -13,7 +27,7 @@ export async function getProducts(options = {}) {
   if (!Array.isArray(products)) {
     throw new Error('Источник товаров вернул данные в неверном формате.');
   }
-  return products;
+  return products.map(normalizeProduct);
 }
 
 export async function getProductById(productId, options = {}) {

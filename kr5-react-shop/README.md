@@ -8,6 +8,7 @@
 - Группа: ЭФБО-03-25
 - Выбранный вариант: React
 - Репозиторий для сдачи: https://github.com/dimanchuprov-oss/my-frontend-project/tree/feature/css-architecture-states/kr5-react-shop
+- GitHub Pages: https://dimanchuprov-oss.github.io/my-frontend-project/
 
 ## Запуск
 
@@ -77,7 +78,9 @@ kr5-react-shop/
 
 ## Подготовка к backend API
 
-Компоненты не знают, откуда берутся товары: каталог и страница товара обращаются только к `src/api/productsApi.js`. Сейчас `requestJson` получает данные из `/products.json`, но для подключения сервера достаточно заменить `PRODUCTS_URL` на endpoint, сохранив функции `getProducts` и `getProductById`. `AbortController`, состояния `isLoading` и `error`, а также повторная загрузка уже предусмотрены.
+Компоненты не знают, откуда берутся товары: каталог и страница товара обращаются только к `src/api/productsApi.js`. Сейчас `requestJson` получает данные из `products.json` с учётом базового пути GitHub Pages, но для подключения сервера достаточно заменить `PRODUCTS_URL` на endpoint, сохранив функции `getProducts` и `getProductById`. `AbortController`, состояния `isLoading` и `error`, а также повторная загрузка уже предусмотрены.
+
+Для GitHub Pages используется project-site base path `/my-frontend-project/`, а workflow добавляет `404.html` из собранного `index.html`. HashRouter сохраняет рабочие прямые ссылки на каталог, товар, заявку и корзину.
 
 ## Что показать на защите
 

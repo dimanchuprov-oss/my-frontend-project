@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: '/my-frontend-project/',
-});
+  // Project-site base path is required on GitHub Pages; local dev stays at /.
+  base: command === 'build' ? '/my-frontend-project/' : '/',
+}));
