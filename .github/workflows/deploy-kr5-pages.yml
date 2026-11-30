@@ -44,6 +44,9 @@ jobs:
         working-directory: kr5-react-shop
         run: npm run build
 
+      - name: Add SPA fallback for direct routes
+        run: cp kr5-react-shop/dist/index.html kr5-react-shop/dist/404.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
