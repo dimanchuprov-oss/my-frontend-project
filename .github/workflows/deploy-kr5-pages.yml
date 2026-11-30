@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature/css-architecture-states
     paths:
       - "kr5-react-shop/**"
       - ".github/workflows/deploy-kr5-pages.yml"
